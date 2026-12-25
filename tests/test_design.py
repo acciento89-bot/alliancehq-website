@@ -20,9 +20,26 @@ class Design(unittest.TestCase):
    for link in ('install','dashboard','store','support'):
     self.assertIn(f'data-link="{link}"',html)
    self.assertIn('assets/logo-128.png',html); self.assertIn('contact.html',html)
- def test_phone_only_legal_and_no_dead_anchor(self):
-  for page in ('contact.html','404.html','index.html','en.html'):
+ def test_phone_only_relevant_pages_and_no_dead_anchor(self):
+  for page in ('404.html','index.html','en.html'):
    html=(root/page).read_text(); self.assertNotIn('tel:',html); self.assertNotIn('#how',html)
+ def test_approved_public_business_line_in_imprint_and_contact(self):
+  imprint=(root/'imprint.html').read_text()
+  self.assertIn('href="tel:+4921197533316">+49 211 97533316</a>',imprint)
+  self.assertIn('mailto:contact@kamilunavo.com',imprint)
+  self.assertEqual(re.findall(r'tel:([^"\s<]+)', imprint), ['+4921197533316'])
+  for page in root.glob('*.html'):
+   if page.name not in ('imprint.html','contact.html'):
+    self.assertNotIn('tel:+4921197533316',page.read_text(),page.name)
+ def test_privacy_reflects_verified_same_host_german_infrastructure(self):
+  privacy=(root/'privacy.html').read_text()
+  self.assertNotIn('Railway',privacy)
+  self.assertIn('demselben Hetzner-Server in Deutschland',privacy)
+  self.assertIn('same Hetzner server in Germany',privacy)
+  self.assertIn('PostgreSQL-Datenbankdienst',privacy)
+  self.assertIn('PostgreSQL database service is also deployed',privacy)
+  for claim in ('90 Tage','180 Tage','30 Tagen','90 days','180 days','30-day','encrypted backups','encrypted connection'):
+   self.assertNotIn(claim,privacy)
  def test_discord_subscription_information_and_business_contact(self):
   privacy=(root/'privacy.html').read_text(); terms=(root/'terms.html').read_text()
   self.assertNotIn('acciento89@gmail.com',privacy)
