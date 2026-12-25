@@ -23,4 +23,13 @@ class Design(unittest.TestCase):
  def test_phone_only_legal_and_no_dead_anchor(self):
   for page in ('contact.html','404.html','index.html','en.html'):
    html=(root/page).read_text(); self.assertNotIn('tel:',html); self.assertNotIn('#how',html)
+ def test_discord_subscription_information_and_business_contact(self):
+  privacy=(root/'privacy.html').read_text(); terms=(root/'terms.html').read_text()
+  self.assertNotIn('acciento89@gmail.com',privacy)
+  self.assertIn('mailto:contact@kamilunavo.com',privacy)
+  self.assertEqual(terms.count('26729692307351-How-to-Cancel-your-Premium-App-Subscription'),2)
+  self.assertEqual(terms.count('360012668071-Refund-Policy'),2)
+  self.assertEqual(terms.count('mailto:contact@kamilunavo.com'),2)
+  for page in ('index.html','en.html'):
+   self.assertIn('26729692307351-How-to-Cancel-your-Premium-App-Subscription',(root/page).read_text())
 if __name__=='__main__': unittest.main()

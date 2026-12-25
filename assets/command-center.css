@@ -142,3 +142,4 @@ body.lang-en .cta,body.lang-de .cta { border-color:var(--amber); background:var(
 @media (max-width:650px) {
  .legal-header h1,.legal-hero h1 {font-size:clamp(1.7rem,7.3vw,2.7rem);overflow-wrap:anywhere;}
 }
+.legal-inline-link { color:var(--amber); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
